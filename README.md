@@ -58,6 +58,12 @@ cd tauri-package/src-tauri
 cargo build --release --target x86_64-pc-windows-gnu
 ```
 
+Готовый `.exe`: `target/x86_64-pc-windows-gnu/release/finterra.exe`. **Важно:**
+рядом с ним обязательно нужен файл `WebView2Loader.dll` из той же папки сборки
+(`target/x86_64-pc-windows-gnu/release/WebView2Loader.dll`) — без него Windows
+не запустит приложение. Переносите на Windows-машину оба файла вместе, в одной
+папке.
+
 Готовый файл: `tauri-package/src-tauri/target/x86_64-pc-windows-gnu/release/finterra.exe`.
 Никакой установки не требует — просто запустить. Если на машине нет
 WebView2 Runtime (редко, обычно уже встроен в Windows), Windows покажет
