@@ -13,6 +13,9 @@ dist-ssr
 *.local
 electron-package/dist
 release/
+tauri-package/dist
+tauri-package/src-tauri/target
+tauri-package/src-tauri/gen
 
 # Editor directories and files
 .vscode/*

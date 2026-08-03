@@ -41,7 +41,30 @@ npm run build     # production-сборка
 ## Сборка Windows-приложения (.exe)
 
 Приложение полностью клиентское (без бэкенда), поэтому его можно упаковать в
-десктопное Windows-приложение через Electron:
+десктопное Windows-приложение. Есть два варианта — рекомендуется первый:
+
+### Вариант 1 — Tauri (лёгкий, ~15-20 МБ)
+
+Использует системный WebView2 (уже стоит почти на всех Windows 10/11) вместо
+встроенного Chromium, поэтому получается один компактный `.exe`.
+
+```bash
+npm run build
+cp -r dist tauri-package/dist
+rustup target add x86_64-pc-windows-gnu   # один раз
+# на Debian/Ubuntu для линковки под Windows нужен mingw-w64:
+#   apt-get install -y mingw-w64
+cd tauri-package/src-tauri
+cargo build --release --target x86_64-pc-windows-gnu
+```
+
+Готовый файл: `tauri-package/src-tauri/target/x86_64-pc-windows-gnu/release/finterra.exe`.
+Никакой установки не требует — просто запустить. Если на машине нет
+WebView2 Runtime (редко, обычно уже встроен в Windows), Windows покажет
+ссылку на установку — это отдельный компонент от Microsoft, ставится за
+минуту.
+
+### Вариант 2 — Electron (тяжелее, ~150+ МБ, полностью автономный движок)
 
 ```bash
 npm run build                     # собирает dist/ с относительными путями
@@ -52,9 +75,9 @@ npx electron-packager ./electron-package Finterra \
 ```
 
 Готовое приложение появится в `release/Finterra-win32-x64/Finterra.exe` —
-папку целиком можно скопировать на Windows и запустить `Finterra.exe`, интернет
-не требуется. `electron-package/main.cjs` — точка входа Electron, которая
-просто открывает `dist/index.html` в окне.
+папку целиком можно скопировать на Windows и запустить `Finterra.exe`.
+`electron-package/main.cjs` — точка входа Electron, которая просто открывает
+`dist/index.html` в окне.
 
 Примечание: `--icon`, `--app-version`, `--app-copyright` и прочие параметры
 `win32metadata` при сборке под Windows с Linux/macOS требуют Wine (см.
