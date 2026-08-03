@@ -37,3 +37,26 @@ npm run build     # production-сборка
 
 Приложение стартует с демо-данными условной фирмы «ФинЭксперт» — их можно
 редактировать напрямую или сбросить кнопкой «Сбросить к демо-данным».
+
+## Сборка Windows-приложения (.exe)
+
+Приложение полностью клиентское (без бэкенда), поэтому его можно упаковать в
+десктопное Windows-приложение через Electron:
+
+```bash
+npm run build                     # собирает dist/ с относительными путями
+cp -r dist electron-package/dist  # кладёт сборку в обёртку electron-package/
+npx electron-packager ./electron-package Finterra \
+  --platform=win32 --arch=x64 --electron-version=<см. `npm view electron version`> \
+  --out=release --overwrite
+```
+
+Готовое приложение появится в `release/Finterra-win32-x64/Finterra.exe` —
+папку целиком можно скопировать на Windows и запустить `Finterra.exe`, интернет
+не требуется. `electron-package/main.cjs` — точка входа Electron, которая
+просто открывает `dist/index.html` в окне.
+
+Примечание: `--icon`, `--app-version`, `--app-copyright` и прочие параметры
+`win32metadata` при сборке под Windows с Linux/macOS требуют Wine (см.
+[electron-packager: building Windows apps from non-Windows platforms](https://github.com/electron/electron-packager#building-windows-apps-from-non-windows-platforms)).
+Без Wine сборка проходит, но .exe остаётся без кастомной иконки/версии.
