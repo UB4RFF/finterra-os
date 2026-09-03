@@ -17,6 +17,11 @@ tauri-package/dist
 tauri-package/src-tauri/target
 tauri-package/src-tauri/gen
 
+# .NET build output
+csharp-app/**/bin/
+csharp-app/**/obj/
+csharp-app/**/publish/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
