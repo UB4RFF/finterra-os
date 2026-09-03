@@ -1,0 +1,6 @@
+{
+  "name": "finterra",
+  "productName": "Finterra",
+  "description": "Экономика бухгалтерской фирмы — калькулятор себестоимости и рентабельности",
+  "main": "main.cjs"
+}
